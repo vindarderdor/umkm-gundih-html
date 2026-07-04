@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi UMKM Desa Gundih 1</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1E3A8A', /* Biru Tua - Trust/Profesional */
+                        secondary: '#FACC15', /* Kuning - Aksen/CTA */
+                        accent: '#3B82F6', /* Biru Muda */
+                        light: '#F3F4F6', /* Abu-abu terang background */
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light text-gray-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="bg-primary text-white shadow-lg fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3 cursor-pointer">
+                    <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-primary font-bold text-xl">
+                        <i class="fa-solid fa-shop"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-xl tracking-tight block leading-tight">UMKM Desa</span>
+                        <span class="text-xs text-blue-200 block">Digitalisasi Ekonomi Desa</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-white hover:text-secondary font-medium transition-colors border-b-2 border-secondary pb-1">Beranda</a>
+                    <a href="index.html#direktori" class="text-gray-300 hover:text-white font-medium transition-colors">Direktori UMKM</a>
+                    <a href="profil.html" class="text-gray-300 hover:text-white font-medium transition-colors">Profil Desa</a>
+                    <a href="berita.html" class="text-gray-300 hover:text-white font-medium transition-colors">Berita & Info</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-white hover:text-secondary focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-20 pb-32 flex items-center min-h-[85vh] overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1534723452862-4c874018d66d?q=80&w=2070&auto=format&fit=crop" alt="Desa Background" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-r from-primary/90 to-primary/60 backdrop-blur-sm"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col md:flex-row items-center">
+            <div class="md:w-3/5 text-left text-white">
+                <span class="inline-block py-1 px-3 rounded-full bg-blue-800/50 border border-blue-400/30 text-sm font-semibold mb-6 backdrop-blur-md animate-fade-in-up">
+                    🌟 Program Kerja BBK 8 UNAIR GUNDIH 1
+                </span>
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6 animate-fade-in-up" style="animation-delay: 0.1s;">
+                    Majukan Ekonomi Lokal dengan <span class="text-secondary">Digitalisasi UMKM</span>
+                </h1>
+                <p class="text-lg md:text-xl text-blue-100 mb-10 max-w-2xl animate-fade-in-up" style="animation-delay: 0.2s;">
+                    Temukan dan dukung produk lokal berkualitas dari Desa Gundih 1. Dari hasil bumi, kerajinan tangan, hingga kuliner khas. Belanja mudah, aman, dan memajukan desa.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 animate-fade-in-up" style="animation-delay: 0.3s;">
+                    <a href="#direktori" class="bg-secondary text-primary px-8 py-4 rounded-full font-bold text-lg text-center hover:bg-yellow-300 transition-all transform hover:-translate-y-1 shadow-lg shadow-yellow-500/30">
+                        <i class="fa-solid fa-magnifying-glass mr-2"></i> Jelajahi UMKM
+                    </a>
+                    <a href="#cara-kerja" class="bg-white/10 text-white border border-white/30 px-8 py-4 rounded-full font-bold text-lg text-center hover:bg-white/20 transition-all backdrop-blur-md">
+                        Cara Bergabung
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Hero Graphic/Card -->
+            <div class="md:w-2/5 mt-16 md:mt-0 hidden md:block animate-fade-in-up" style="animation-delay: 0.4s;">
+                <div class="bg-white rounded-2xl p-6 shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500 border-t-4 border-secondary">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-gray-800 text-lg">Produk Terlaris Minggu Ini</h3>
+                        <span class="text-xs font-bold bg-green-100 text-green-700 px-2 py-1 rounded-full"><i class="fa-solid fa-arrow-trend-up"></i> Trending</span>
+                    </div>
+                    <div class="flex items-center gap-4 mb-4 pb-4 border-b border-gray-100">
+                        <img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?q=80&w=2070&auto=format&fit=crop" class="w-16 h-16 rounded-lg object-cover shadow-sm">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Keripik Singkong Balado</h4>
+                            <p class="text-sm text-gray-500">UMKM Bu Tejo (RT 02/RW 01)</p>
+                            <p class="text-primary font-bold mt-1">Rp 15.000</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?q=80&w=2076&auto=format&fit=crop" class="w-16 h-16 rounded-lg object-cover shadow-sm">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Kerajinan Anyaman Bambu</h4>
+                            <p class="text-sm text-gray-500">Pak Yanto Craft (RT 05/RW 02)</p>
+                            <p class="text-primary font-bold mt-1">Rp 45.000</p>
+                        </div>
+                    </div>
+                    <button class="w-full mt-6 bg-gray-50 text-gray-600 font-semibold py-3 rounded-xl border border-gray-200 hover:bg-gray-100 transition-colors">
+                        Lihat Lebih Banyak
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistik Section -->
+    <section class="relative -mt-16 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+        <div class="bg-white rounded-2xl shadow-xl p-8 md:p-10 border border-gray-100 flex flex-col md:flex-row justify-around items-center gap-8 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+            <div class="text-center w-full md:w-1/3 pt-4 md:pt-0">
+                <div class="inline-flex items-center justify-center w-12 h-12 bg-blue-100 text-primary rounded-full mb-3 text-xl">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+                <h2 class="text-4xl font-black text-gray-800 mb-1 counter" data-target="124">0</h2>
+                <p class="text-gray-500 font-medium">UMKM Terdaftar</p>
+            </div>
+            <div class="text-center w-full md:w-1/3 pt-8 md:pt-0">
+                <div class="inline-flex items-center justify-center w-12 h-12 bg-yellow-100 text-yellow-600 rounded-full mb-3 text-xl">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h2 class="text-4xl font-black text-gray-800 mb-1 counter" data-target="856">0</h2>
+                <p class="text-gray-500 font-medium">Produk Lokal</p>
+            </div>
+            <div class="text-center w-full md:w-1/3 pt-8 md:pt-0">
+                <div class="inline-flex items-center justify-center w-12 h-12 bg-purple-100 text-purple-600 rounded-full mb-3 text-xl">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <h2 class="text-4xl font-black text-gray-800 mb-1"><span class="counter" data-target="15">0</span> RT</h2>
+                <p class="text-gray-500 font-medium">Cakupan Wilayah</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kategori Section -->
+    <section class="py-10 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Kategori Usaha</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto rounded-full"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Jelajahi berbagai macam kategori produk unggulan dari pelaku usaha mikro, kecil, dan menengah di desa kami.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <a href="kategori.html" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all text-center group border border-gray-100 hover:border-primary">
+                    <div class="w-16 h-16 mx-auto bg-blue-50 text-primary rounded-full flex items-center justify-center text-2xl group-hover:bg-primary group-hover:text-white transition-colors mb-4">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800">Kuliner</h3>
+                </a>
+                <a href="kategori.html" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all text-center group border border-gray-100 hover:border-primary">
+                    <div class="w-16 h-16 mx-auto bg-blue-50 text-primary rounded-full flex items-center justify-center text-2xl group-hover:bg-primary group-hover:text-white transition-colors mb-4">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800">Fashion</h3>
+                </a>
+                <a href="kategori.html" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all text-center group border border-gray-100 hover:border-primary">
+                    <div class="w-16 h-16 mx-auto bg-blue-50 text-primary rounded-full flex items-center justify-center text-2xl group-hover:bg-primary group-hover:text-white transition-colors mb-4">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800">Pertanian</h3>
+                </a>
+                <a href="kategori.html" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all text-center group border border-gray-100 hover:border-primary">
+                    <div class="w-16 h-16 mx-auto bg-blue-50 text-primary rounded-full flex items-center justify-center text-2xl group-hover:bg-primary group-hover:text-white transition-colors mb-4">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800">Kerajinan</h3>
+                </a>
+                <a href="kategori.html" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all text-center group border border-gray-100 hover:border-primary">
+                    <div class="w-16 h-16 mx-auto bg-blue-50 text-primary rounded-full flex items-center justify-center text-2xl group-hover:bg-primary group-hover:text-white transition-colors mb-4">
+                        <i class="fa-solid fa-wrench"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800">Jasa</h3>
+                </a>
+                <a href="kategori.html" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all text-center group border border-gray-100 hover:border-primary">
+                    <div class="w-16 h-16 mx-auto bg-blue-50 text-primary rounded-full flex items-center justify-center text-2xl group-hover:bg-primary group-hover:text-white transition-colors mb-4">
+                        <i class="fa-solid fa-ellipsis"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800">Lainnya</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Direktori UMKM Preview -->
+    <section id="direktori" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-10">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Direktori UMKM Pilihan</h2>
+                    <div class="w-24 h-1 bg-secondary rounded-full mb-4"></div>
+                    <p class="text-gray-600">Dukung perekonomian tetangga kita dengan membeli produk mereka.</p>
+                </div>
+                <div class="mt-6 md:mt-0">
+                    <div class="flex gap-2">
+                        <select class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary focus:border-primary block p-2.5 outline-none">
+                            <option selected>Pilih Wilayah</option>
+                            <option value="1">RT 01 / RW 01</option>
+                            <option value="2">RT 02 / RW 01</option>
+                            <option value="3">RT 03 / RW 02</option>
+                        </select>
+                        <a href="#" class="text-primary font-semibold hover:text-accent border border-primary hover:border-accent px-4 py-2 rounded-lg transition-colors flex items-center">
+                            Lihat Semua <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid UMKM Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1974&auto=format&fit=crop" alt="Makanan" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary flex items-center">
+                            <i class="fa-solid fa-star text-yellow-400 mr-1"></i> 4.9
+                        </div>
+                        <div class="absolute top-4 left-4 bg-secondary text-primary px-3 py-1 rounded-full text-xs font-bold">
+                            Kuliner
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Warung Nasi Khas Bu Tejo</h3>
+                        <p class="text-gray-500 text-sm mb-4"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> RT 02 / RW 01</p>
+                        <p class="text-gray-600 text-sm mb-5 line-clamp-2">Menjual berbagai masakan rumahan khas daerah dengan bumbu rempah pilihan, melayani pesanan katering.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <a href="#" class="text-gray-400 hover:text-green-500 transition-colors text-xl"><i class="fa-brands fa-whatsapp"></i></a>
+                            <a href="detail-umkm.html" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-800 transition-colors">Lihat Produk</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?q=80&w=1974&auto=format&fit=crop" alt="Pakaian" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary flex items-center">
+                            <i class="fa-solid fa-star text-yellow-400 mr-1"></i> 4.7
+                        </div>
+                        <div class="absolute top-4 left-4 bg-secondary text-primary px-3 py-1 rounded-full text-xs font-bold">
+                            Fashion
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Griya Batik & Tenun</h3>
+                        <p class="text-gray-500 text-sm mb-4"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> RT 05 / RW 02</p>
+                        <p class="text-gray-600 text-sm mb-5 line-clamp-2">Produksi kain tenun dan batik tulis asli warga desa dengan motif kontemporer dan klasik.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <a href="#" class="text-gray-400 hover:text-green-500 transition-colors text-xl"><i class="fa-brands fa-whatsapp"></i></a>
+                            <a href="detail-umkm.html" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-800 transition-colors">Lihat Produk</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?q=80&w=2070&auto=format&fit=crop" alt="Kopi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary flex items-center">
+                            <i class="fa-solid fa-star text-yellow-400 mr-1"></i> 5.0
+                        </div>
+                        <div class="absolute top-4 left-4 bg-secondary text-primary px-3 py-1 rounded-full text-xs font-bold">
+                            Pertanian
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Kopi Robusta Makmur</h3>
+                        <p class="text-gray-500 text-sm mb-4"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> RT 11 / RW 04</p>
+                        <p class="text-gray-600 text-sm mb-5 line-clamp-2">Kopi petik merah organik langsung dari petani desa, disangrai dengan kayu bakar asli.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <a href="#" class="text-gray-400 hover:text-green-500 transition-colors text-xl"><i class="fa-brands fa-whatsapp"></i></a>
+                            <a href="detail-umkm.html" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-800 transition-colors">Lihat Produk</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1620241608701-94ef138c7ea9?q=80&w=1974&auto=format&fit=crop" alt="Furniture" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary flex items-center">
+                            <i class="fa-solid fa-star text-yellow-400 mr-1"></i> 4.8
+                        </div>
+                        <div class="absolute top-4 left-4 bg-secondary text-primary px-3 py-1 rounded-full text-xs font-bold">
+                            Kerajinan
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Karya Jati Bersama</h3>
+                        <p class="text-gray-500 text-sm mb-4"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> RT 01 / RW 01</p>
+                        <p class="text-gray-600 text-sm mb-5 line-clamp-2">Mebeul dan perabotan ukir kayu jati asli berkualitas ekspor, menerima pesanan custom design.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <a href="#" class="text-gray-400 hover:text-green-500 transition-colors text-xl"><i class="fa-brands fa-whatsapp"></i></a>
+                            <a href="#" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-800 transition-colors">Lihat Produk</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-gray-900 font-bold text-xl">
+                            <i class="fa-solid fa-shop"></i>
+                        </div>
+                        <span class="font-bold text-xl tracking-tight">UMKM Desa Gundih 1</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Membangun kemandirian ekonomi desa melalui digitalisasi UMKM. Program inisiatif kerjasama aparat desa dan Mahasiswa KKN.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:bg-primary hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:bg-primary hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:bg-primary hover:text-white transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-6 border-b border-gray-700 pb-2 inline-block">Tautan Cepat</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-secondary transition-colors text-sm">Tentang Desa</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-secondary transition-colors text-sm">Daftar UMKM</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-secondary transition-colors text-sm">Berita & Pengumuman</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-secondary transition-colors text-sm">Panduan Belanja</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-6 border-b border-gray-700 pb-2 inline-block">Informasi UMKM</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-secondary transition-colors text-sm">Cara Mendaftar</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-secondary transition-colors text-sm">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-secondary transition-colors text-sm">Bantuan Teknis</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6 border-b border-gray-700 pb-2 inline-block">Hubungi Kami</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-location-dot text-secondary mt-1 mr-3"></i>
+                            <span class="text-gray-400 text-sm">Kantor Kepala Desa Gundih 1, Kec. Harapan, Kab. Sejahtera, 12345</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-phone text-secondary mr-3"></i>
+                            <span class="text-gray-400 text-sm">+62 812 3456 7890 (Admin Desa)</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-envelope text-secondary mr-3"></i>
+                            <span class="text-gray-400 text-sm">info@desamakmur.go.id</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm text-center md:text-left mb-4 md:mb-0">
+                    &copy; 2026 Sistem Informasi UMKM Desa Gundih 1. All rights reserved.
+                </p>
+                <p class="text-gray-500 text-sm flex items-center">
+                    Dibuat dengan <i class="fa-solid fa-heart text-red-500 mx-1"></i> oleh Tim KKN Mahasiswa SI
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

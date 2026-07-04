@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kategori Usaha - Desa Gundih 1</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], },
+                    colors: { primary: '#1E3A8A', secondary: '#FACC15', accent: '#3B82F6', light: '#F3F4F6', }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light text-gray-800 font-sans antialiased overflow-x-hidden pt-20">
+
+    <!-- Navbar -->
+    <nav class="bg-primary/95 backdrop-blur-md text-white shadow-lg fixed top-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center gap-3 cursor-pointer">
+                    <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-primary font-bold text-xl">
+                        <i class="fa-solid fa-shop"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-xl tracking-tight block leading-tight">UMKM Desa</span>
+                        <span class="text-xs text-blue-200 block">Desa Gundih 1</span>
+                    </div>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-300 hover:text-white font-medium transition-colors">Beranda</a>
+                    <a href="index.html#direktori" class="text-white hover:text-secondary font-medium transition-colors border-b-2 border-secondary pb-1">Direktori UMKM</a>
+                    <a href="profil.html" class="text-gray-300 hover:text-white font-medium transition-colors">Profil Desa</a>
+                    <a href="berita.html" class="text-gray-300 hover:text-white font-medium transition-colors">Berita & Info</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="bg-primary py-12 relative overflow-hidden">
+        <div class="absolute inset-0 bg-blue-900 opacity-50 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold text-white mb-4">Eksplorasi UMKM</h1>
+            <p class="text-blue-200 text-lg max-w-2xl mx-auto">Temukan berbagai produk dan layanan dari para pelaku usaha mikro di Desa Gundih 1.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row gap-8">
+        
+        <!-- Sidebar Filter -->
+        <div class="w-full md:w-1/4">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 sticky top-28">
+                <h3 class="font-bold text-lg text-gray-800 mb-4 border-b pb-2">Filter Kategori</h3>
+                <ul class="space-y-3">
+                    <li>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" checked class="w-4 h-4 text-primary rounded focus:ring-primary">
+                            <span class="text-gray-700 font-medium">Semua Kategori</span>
+                        </label>
+                    </li>
+                    <li>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 text-primary rounded focus:ring-primary">
+                            <span class="text-gray-600">Kuliner <span class="text-xs text-gray-400 ml-1">(45)</span></span>
+                        </label>
+                    </li>
+                    <li>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 text-primary rounded focus:ring-primary">
+                            <span class="text-gray-600">Fashion <span class="text-xs text-gray-400 ml-1">(12)</span></span>
+                        </label>
+                    </li>
+                    <li>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 text-primary rounded focus:ring-primary">
+                            <span class="text-gray-600">Kerajinan <span class="text-xs text-gray-400 ml-1">(8)</span></span>
+                        </label>
+                    </li>
+                    <li>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 text-primary rounded focus:ring-primary">
+                            <span class="text-gray-600">Pertanian <span class="text-xs text-gray-400 ml-1">(24)</span></span>
+                        </label>
+                    </li>
+                    <li>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 text-primary rounded focus:ring-primary">
+                            <span class="text-gray-600">Jasa <span class="text-xs text-gray-400 ml-1">(15)</span></span>
+                        </label>
+                    </li>
+                </ul>
+
+                <h3 class="font-bold text-lg text-gray-800 mb-4 border-b pb-2 mt-8">Filter Wilayah</h3>
+                <select class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary focus:border-primary block p-2.5 outline-none mb-6">
+                    <option selected>Semua RW/RT</option>
+                    <option value="1">RW 01</option>
+                    <option value="2">RW 02</option>
+                    <option value="3">RW 03</option>
+                </select>
+
+                <button class="w-full bg-primary text-white font-bold py-2 rounded-lg hover:bg-blue-800 transition-colors">
+                    Terapkan Filter
+                </button>
+            </div>
+        </div>
+
+        <!-- Product List -->
+        <div class="w-full md:w-3/4">
+            <!-- Search Bar -->
+            <div class="mb-8 relative">
+                <input type="text" placeholder="Cari nama toko atau produk..." class="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent shadow-sm">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-lg"></i>
+            </div>
+
+            <!-- Header Info -->
+            <div class="flex justify-between items-center mb-6">
+                <p class="text-gray-600">Menampilkan <span class="font-bold text-gray-800">104</span> UMKM</p>
+                <div class="flex items-center gap-2 text-sm text-gray-600">
+                    <span>Urutkan:</span>
+                    <select class="bg-transparent font-semibold focus:outline-none cursor-pointer">
+                        <option>Terbaru</option>
+                        <option>Terpopuler</option>
+                        <option>Rating Tertinggi</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grid UMKM -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Card 1 (Identik dgn index) -->
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary flex items-center">
+                            <i class="fa-solid fa-star text-yellow-400 mr-1"></i> 4.9
+                        </div>
+                        <div class="absolute top-4 left-4 bg-secondary text-primary px-3 py-1 rounded-full text-xs font-bold">Kuliner</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Warung Nasi Khas Bu Tejo</h3>
+                        <p class="text-gray-500 text-xs mb-3"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> RT 02 / RW 01</p>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">Menjual berbagai masakan rumahan khas daerah dengan bumbu rempah pilihan, melayani pesanan katering.</p>
+                        <a href="detail-umkm.html" class="block text-center w-full bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-800 transition-colors">Kunjungi Toko</a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary flex items-center">
+                            <i class="fa-solid fa-star text-yellow-400 mr-1"></i> 4.7
+                        </div>
+                        <div class="absolute top-4 left-4 bg-secondary text-primary px-3 py-1 rounded-full text-xs font-bold">Fashion</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Griya Batik & Tenun</h3>
+                        <p class="text-gray-500 text-xs mb-3"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> RT 05 / RW 02</p>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">Produksi kain tenun dan batik tulis asli warga desa dengan motif kontemporer dan klasik.</p>
+                        <a href="detail-umkm.html" class="block text-center w-full bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-800 transition-colors">Kunjungi Toko</a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary flex items-center">
+                            <i class="fa-solid fa-star text-yellow-400 mr-1"></i> 5.0
+                        </div>
+                        <div class="absolute top-4 left-4 bg-secondary text-primary px-3 py-1 rounded-full text-xs font-bold">Pertanian</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Kopi Robusta Makmur</h3>
+                        <p class="text-gray-500 text-xs mb-3"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> RT 11 / RW 04</p>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">Kopi petik merah organik langsung dari petani desa, disangrai dengan kayu bakar asli.</p>
+                        <a href="detail-umkm.html" class="block text-center w-full bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-800 transition-colors">Kunjungi Toko</a>
+                    </div>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551221193-41bbd06709fa?q=80&w=2072&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary flex items-center">
+                            <i class="fa-solid fa-star text-yellow-400 mr-1"></i> 4.5
+                        </div>
+                        <div class="absolute top-4 left-4 bg-secondary text-primary px-3 py-1 rounded-full text-xs font-bold">Kuliner</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Pecel Lele Pak Kumis</h3>
+                        <p class="text-gray-500 text-xs mb-3"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> RT 01 / RW 01</p>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">Pecel lele dan ayam goreng dengan sambal khas terasi super pedas dan lalapan segar.</p>
+                        <a href="detail-umkm.html" class="block text-center w-full bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-800 transition-colors">Kunjungi Toko</a>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Pagination -->
+            <div class="flex justify-center mt-12">
+                <nav class="flex items-center gap-1">
+                    <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50"><i class="fa-solid fa-chevron-left"></i></a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold">1</a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50">2</a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50">3</a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50"><i class="fa-solid fa-chevron-right"></i></a>
+                </nav>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Footer Simple -->
+    <footer class="bg-gray-900 text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-500 text-sm">
+                &copy; 2026 Sistem Informasi UMKM Desa Gundih 1. Dibuat dengan <i class="fa-solid fa-heart text-red-500 mx-1"></i> oleh Tim KKN Mahasiswa SI
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
